@@ -1,0 +1,655 @@
+export type IngredientStatus = "halal" | "haram" | "mashbouh";
+
+export interface Ingredient {
+  id: number;
+  name: string; // Arabic name
+  nameEn: string; // English name
+  eNumber?: string; // E-number like "E120"
+  status: IngredientStatus;
+  source: string; // e.g. "حيواني" / "نباتي" / "كيميائي"
+  category: string; // e.g. "ملونات" / "مستحلبات" / "حوافظ"
+  description: string; // Why halal/haram explanation
+  usageExamples?: string[]; // Usage examples in food
+}
+
+export const INGREDIENTS_DB: Ingredient[] = [
+  // HARAM
+  {
+    id: 1,
+    name: "جيلاتين",
+    nameEn: "Gelatin",
+    eNumber: "E441",
+    status: "haram",
+    source: "حيواني",
+    category: "مثبتات",
+    description: "مستخلص من جلد وعظام الخنزير أو الحيوانات غير المذبوحة شرعاً",
+    usageExamples: [
+      "الحلوى والمارشميلو",
+      "كبسولات الدواء",
+      "الزبادي والجيلي",
+      "بعض أنواع الآيس كريم",
+    ],
+  },
+  {
+    id: 2,
+    name: "كارمين / قرمزي",
+    nameEn: "Carmine / Cochineal",
+    eNumber: "E120",
+    status: "haram",
+    source: "حشري",
+    category: "ملونات",
+    description: "مستخلص من حشرة القرمز، محرم لأنه من الحشرات",
+    usageExamples: [
+      "العصائر الحمراء",
+      "اللحوم المصنعة",
+      "مستحضرات التجميل",
+      "بعض الحلويات",
+    ],
+  },
+  {
+    id: 3,
+    name: "كحول إيثيل",
+    nameEn: "Ethyl Alcohol",
+    eNumber: "E1510",
+    status: "haram",
+    source: "كيميائي",
+    category: "مذيبات",
+    description: "الكحول المسكر المستخدم في المشروبات الكحولية",
+    usageExamples: [
+      "المشروبات الكحولية",
+      "بعض النكهات الاصطناعية",
+      "مستحضرات التجميل",
+    ],
+  },
+  {
+    id: 4,
+    name: "دهن الخنزير",
+    nameEn: "Lard",
+    status: "haram",
+    source: "حيواني",
+    category: "دهون",
+    description: "دهن الخنزير محرم قطعياً في الإسلام",
+    usageExamples: [
+      "بعض المخبوزات",
+      "الحلويات",
+      "الأطعمة المقلية في بعض البلدان",
+    ],
+  },
+  {
+    id: 5,
+    name: "شحم الخنزير",
+    nameEn: "Pork Fat",
+    status: "haram",
+    source: "حيواني",
+    category: "دهون",
+    description: "مشتق من الخنزير وهو محرم",
+    usageExamples: ["بعض الأطعمة المصنعة", "الرقائق المقلية", "الصلصات"],
+  },
+  {
+    id: 6,
+    name: "إنزيم الخنزير",
+    nameEn: "Porcine Enzymes",
+    status: "haram",
+    source: "حيواني",
+    category: "إنزيمات",
+    description: "إنزيمات مستخلصة من البنكرياس أو الأعضاء الأخرى للخنزير",
+    usageExamples: ["بعض أنواع الجبن", "الإنزيمات الغذائية"],
+  },
+  {
+    id: 7,
+    name: "بيبسين",
+    nameEn: "Pepsin",
+    status: "haram",
+    source: "حيواني",
+    category: "إنزيمات",
+    description: "غالباً مستخلص من معدة الخنزير",
+    usageExamples: ["بعض أنواع الجبن", "المكملات الغذائية"],
+  },
+
+  // HALAL
+  {
+    id: 8,
+    name: "حمض الليمون",
+    nameEn: "Citric Acid",
+    eNumber: "E330",
+    status: "halal",
+    source: "نباتي/تخمير",
+    category: "حوافظ",
+    description: "مستخلص من الحمضيات أو بالتخمير الميكروبي، حلال",
+    usageExamples: [
+      "المشروبات الغازية",
+      "العصائر",
+      "الحلويات",
+      "الأطعمة المعلبة",
+    ],
+  },
+  {
+    id: 9,
+    name: "حمض الخل",
+    nameEn: "Acetic Acid",
+    eNumber: "E260",
+    status: "halal",
+    source: "كيميائي",
+    category: "حوافظ",
+    description: "حمض الخل الطبيعي، حلال",
+    usageExamples: ["الخل", "المخللات", "الصلصات"],
+  },
+  {
+    id: 10,
+    name: "فيتامين ج",
+    nameEn: "Ascorbic Acid (Vitamin C)",
+    eNumber: "E300",
+    status: "halal",
+    source: "نباتي/اصطناعي",
+    category: "مضادات أكسدة",
+    description: "فيتامين ج، مضاد للأكسدة، حلال",
+    usageExamples: [
+      "العصائر",
+      "المشروبات",
+      "المكملات الغذائية",
+      "الأطعمة المعلبة",
+    ],
+  },
+  {
+    id: 11,
+    name: "بيتا كاروتين",
+    nameEn: "Beta-Carotene",
+    eNumber: "E160a",
+    status: "halal",
+    source: "نباتي",
+    category: "ملونات",
+    description: "مستخلص من الجزر والخضروات، حلال",
+    usageExamples: ["الزبدة والمارجرين", "العصائر", "منتجات الألبان"],
+  },
+  {
+    id: 12,
+    name: "بكتين",
+    nameEn: "Pectin",
+    eNumber: "E440",
+    status: "halal",
+    source: "نباتي",
+    category: "مثبتات",
+    description: "مستخلص من قشور الفواكه، حلال",
+    usageExamples: ["المربى والمارمليد", "العصائر", "الحلويات"],
+  },
+  {
+    id: 13,
+    name: "نشا",
+    nameEn: "Starch",
+    eNumber: "E1400",
+    status: "halal",
+    source: "نباتي",
+    category: "مكثفات",
+    description: "نشا نباتي من القمح أو الذرة أو البطاطس، حلال",
+    usageExamples: ["الصلصات والحساء", "الحلويات", "الأطعمة المجمدة"],
+  },
+  {
+    id: 14,
+    name: "صمغ الغوار",
+    nameEn: "Guar Gum",
+    eNumber: "E412",
+    status: "halal",
+    source: "نباتي",
+    category: "مثبتات",
+    description: "مستخلص من بذور نبات الغوار، حلال",
+    usageExamples: ["الآيس كريم", "الصلصات", "المعجنات"],
+  },
+  {
+    id: 15,
+    name: "صمغ الزانثان",
+    nameEn: "Xanthan Gum",
+    eNumber: "E415",
+    status: "halal",
+    source: "ميكروبي",
+    category: "مثبتات",
+    description: "ناتج من تخمير بكتيري، حلال",
+    usageExamples: ["الصلصات", "الخبز الخالي من الغلوتين", "المنتجات الغذائية"],
+  },
+  {
+    id: 16,
+    name: "كاراجينان",
+    nameEn: "Carrageenan",
+    eNumber: "E407",
+    status: "halal",
+    source: "نباتي",
+    category: "مثبتات",
+    description: "مستخلص من الأعشاب البحرية، حلال",
+    usageExamples: [
+      "منتجات الألبان",
+      "اللحوم المصنعة",
+      "الأطعمة البحرية المصنعة",
+    ],
+  },
+  {
+    id: 17,
+    name: "ليسيثين الصويا",
+    nameEn: "Soy Lecithin",
+    eNumber: "E322",
+    status: "halal",
+    source: "نباتي",
+    category: "مستحلبات",
+    description: "مستخلص من فول الصويا، حلال",
+    usageExamples: ["الشوكولاتة", "المخبوزات", "الأطعمة المصنعة"],
+  },
+  {
+    id: 18,
+    name: "حمض اللاكتيك",
+    nameEn: "Lactic Acid",
+    eNumber: "E270",
+    status: "halal",
+    source: "تخمير",
+    category: "حوافظ",
+    description: "ناتج تخمير طبيعي من السكريات، حلال",
+    usageExamples: ["منتجات الألبان", "المخللات", "الأطعمة المخمرة"],
+  },
+  {
+    id: 19,
+    name: "ثاني أكسيد الكربون",
+    nameEn: "Carbon Dioxide",
+    eNumber: "E290",
+    status: "halal",
+    source: "غاز",
+    category: "غازات",
+    description: "غاز طبيعي يستخدم في المشروبات الغازية، حلال",
+    usageExamples: ["المشروبات الغازية", "المياه الفوارة", "الخبز"],
+  },
+  {
+    id: 20,
+    name: "كلوريد الصوديوم",
+    nameEn: "Sodium Chloride (Salt)",
+    status: "halal",
+    source: "معدني",
+    category: "بهارات",
+    description: "الملح الطعام، حلال",
+    usageExamples: ["جميع الأطعمة تقريباً"],
+  },
+  {
+    id: 21,
+    name: "سكر",
+    nameEn: "Sugar (Sucrose)",
+    status: "halal",
+    source: "نباتي",
+    category: "محليات",
+    description: "سكر القصب أو الشمندر، حلال",
+    usageExamples: ["الحلويات", "المشروبات", "الخبز والمعجنات"],
+  },
+  {
+    id: 22,
+    name: "فانيليا",
+    nameEn: "Vanilla Extract",
+    status: "halal",
+    source: "نباتي",
+    category: "نكهات",
+    description: "مستخلص نبات الفانيليا، حلال",
+    usageExamples: ["الحلويات", "الكيك", "الآيس كريم", "البسكويت"],
+  },
+  {
+    id: 23,
+    name: "بيكربونات الصوديوم",
+    nameEn: "Sodium Bicarbonate (Baking Soda)",
+    eNumber: "E500",
+    status: "halal",
+    source: "كيميائي",
+    category: "منفخات",
+    description: "مادة الخبز المعروفة، حلال",
+    usageExamples: ["الكيك والمعجنات", "الخبز", "الكعك"],
+  },
+  {
+    id: 24,
+    name: "كوكوا",
+    nameEn: "Cocoa",
+    status: "halal",
+    source: "نباتي",
+    category: "نكهات",
+    description: "مسحوق الكاكاو النباتي، حلال",
+    usageExamples: ["الشوكولاتة", "الكيك", "المشروبات الساخنة"],
+  },
+  {
+    id: 25,
+    name: "زيت زيتون",
+    nameEn: "Olive Oil",
+    status: "halal",
+    source: "نباتي",
+    category: "دهون",
+    description: "زيت الزيتون الطبيعي، حلال",
+    usageExamples: ["الطهي والقلي", "السلطات", "التتبيل"],
+  },
+  {
+    id: 26,
+    name: "زيت النخيل",
+    nameEn: "Palm Oil",
+    status: "halal",
+    source: "نباتي",
+    category: "دهون",
+    description: "مستخلص من نخيل الزيت، حلال",
+    usageExamples: ["المخبوزات", "الشوكولاتة", "الأطعمة المصنعة"],
+  },
+  {
+    id: 27,
+    name: "كوركومين",
+    nameEn: "Curcumin (Turmeric)",
+    eNumber: "E100",
+    status: "halal",
+    source: "نباتي",
+    category: "ملونات",
+    description: "مستخلص من الكركم، حلال",
+    usageExamples: ["التوابل والبهارات", "الخردل", "الجبن"],
+  },
+  {
+    id: 28,
+    name: "فيتامين هـ",
+    nameEn: "Tocopherol (Vitamin E)",
+    eNumber: "E306",
+    status: "halal",
+    source: "نباتي",
+    category: "مضادات أكسدة",
+    description: "فيتامين هـ من المصادر النباتية، حلال",
+    usageExamples: [
+      "الزيوت النباتية",
+      "المكملات الغذائية",
+      "بعض الأطعمة المصنعة",
+    ],
+  },
+
+  // MASHBOUH (Doubtful)
+  {
+    id: 29,
+    name: "ليسيثين",
+    nameEn: "Lecithin",
+    eNumber: "E322",
+    status: "mashbouh",
+    source: "نباتي/حيواني",
+    category: "مستحلبات",
+    description:
+      "قد يكون من فول الصويا (حلال) أو من البيض أو من مصادر حيوانية. يجب التحقق من المصدر",
+    usageExamples: ["الشوكولاتة", "المخبوزات", "الأطعمة المصنعة"],
+  },
+  {
+    id: 30,
+    name: "مونوجليسيريدات",
+    nameEn: "Monoglycerides",
+    eNumber: "E471",
+    status: "mashbouh",
+    source: "نباتي/حيواني",
+    category: "مستحلبات",
+    description: "قد تكون من مصادر نباتية أو حيوانية، يجب التحقق من المصدر",
+    usageExamples: ["المخبوزات", "السمن الصناعي", "الآيس كريم"],
+  },
+  {
+    id: 31,
+    name: "ثنائي الجليسريدات",
+    nameEn: "Diglycerides",
+    eNumber: "E471",
+    status: "mashbouh",
+    source: "نباتي/حيواني",
+    category: "مستحلبات",
+    description: "مثل المونوجليسيريدات، يجب التحقق من مصدرها",
+    usageExamples: ["المخبوزات", "السمن الصناعي", "الأطعمة المصنعة"],
+  },
+  {
+    id: 32,
+    name: "شحم البقر",
+    nameEn: "Beef Tallow",
+    status: "mashbouh",
+    source: "حيواني",
+    category: "دهون",
+    description: "من الأبقار، حلال إن كانت مذبوحة شرعاً، حرام إن لم تكن",
+    usageExamples: ["الرقائق المقلية", "بعض المعجنات", "الصلصات"],
+  },
+  {
+    id: 33,
+    name: "جيلاتين السمك",
+    nameEn: "Fish Gelatin",
+    status: "mashbouh",
+    source: "حيواني",
+    category: "مثبتات",
+    description: "من الأسماك، غالباً حلال لكن يعتمد على نوع السمك ومعالجته",
+    usageExamples: ["بعض الحلويات", "الجيلي والمربى", "المكملات الغذائية"],
+  },
+  {
+    id: 34,
+    name: "الكازين",
+    nameEn: "Casein",
+    status: "mashbouh",
+    source: "حيواني",
+    category: "بروتينات",
+    description:
+      "بروتين الحليب، حلال إن كان من بقر حلال، قد يحتوي على إنزيمات مشبوهة",
+    usageExamples: ["منتجات الألبان", "المكملات الغذائية", "بعض المخبوزات"],
+  },
+  {
+    id: 35,
+    name: "نكهات طبيعية",
+    nameEn: "Natural Flavors",
+    status: "mashbouh",
+    source: "غير محدد",
+    category: "نكهات",
+    description:
+      "قد تكون من مصادر نباتية أو حيوانية أو كحولية، يجب التحقق من المصدر",
+    usageExamples: ["جميع أنواع الأطعمة والمشروبات المصنعة"],
+  },
+  {
+    id: 36,
+    name: "إنزيمات التبن",
+    nameEn: "Rennet / Chymosin",
+    status: "mashbouh",
+    source: "حيواني/ميكروبي",
+    category: "إنزيمات",
+    description:
+      "يستخدم في صناعة الجبن، إن كان من المعدة حيواني (مشبوه)، الميكروبي حلال",
+    usageExamples: ["جميع أنواع الجبن"],
+  },
+  {
+    id: 37,
+    name: "صمغ آغار",
+    nameEn: "Agar Agar",
+    eNumber: "E406",
+    status: "halal",
+    source: "نباتي",
+    category: "مثبتات",
+    description: "مستخلص من الطحالب البحرية، حلال كبديل نباتي للجيلاتين",
+    usageExamples: ["الحلويات", "الزبادي", "بديل الجيلاتين في الأطعمة"],
+  },
+  {
+    id: 38,
+    name: "حمض البنزويك",
+    nameEn: "Benzoic Acid",
+    eNumber: "E210",
+    status: "halal",
+    source: "كيميائي",
+    category: "حوافظ",
+    description: "مادة حافظة كيميائية، حلال",
+    usageExamples: ["المشروبات", "العصائر", "الصلصات"],
+  },
+  {
+    id: 39,
+    name: "سوربات البوتاسيوم",
+    nameEn: "Potassium Sorbate",
+    eNumber: "E202",
+    status: "halal",
+    source: "كيميائي",
+    category: "حوافظ",
+    description: "مادة حافظة، حلال",
+    usageExamples: ["الجبن", "الخبز", "المشروبات", "الفواكه المجففة"],
+  },
+  {
+    id: 40,
+    name: "كلوريد الكالسيوم",
+    nameEn: "Calcium Chloride",
+    eNumber: "E509",
+    status: "halal",
+    source: "معدني",
+    category: "مثبتات",
+    description: "ملح الكالسيوم، حلال",
+    usageExamples: ["الجبن", "المعلبات", "الأطعمة المصنعة"],
+  },
+  {
+    id: 41,
+    name: "ثاني أكسيد الكبريت",
+    nameEn: "Sulfur Dioxide",
+    eNumber: "E220",
+    status: "halal",
+    source: "كيميائي",
+    category: "حوافظ",
+    description: "مادة حافظة لمنع الأكسدة، حلال",
+    usageExamples: ["الفواكه المجففة", "العصائر", "النبيذ غير الكحولي"],
+  },
+  {
+    id: 42,
+    name: "نيترات الصوديوم",
+    nameEn: "Sodium Nitrate",
+    eNumber: "E251",
+    status: "halal",
+    source: "كيميائي",
+    category: "حوافظ",
+    description: "يستخدم في اللحوم المصنعة، حلال من حيث المادة نفسها",
+    usageExamples: ["اللحوم المصنعة", "السجق", "الفاصوليا المعلبة"],
+  },
+  {
+    id: 43,
+    name: "تارترازين",
+    nameEn: "Tartrazine",
+    eNumber: "E102",
+    status: "halal",
+    source: "كيميائي/قطران",
+    category: "ملونات",
+    description: "ملون أصفر اصطناعي، حلال لكن قد يسبب حساسية",
+    usageExamples: ["المشروبات الصفراء", "الحلويات", "بعض أنواع الجبن"],
+  },
+  {
+    id: 44,
+    name: "أحمر 40",
+    nameEn: "Allura Red AC",
+    eNumber: "E129",
+    status: "halal",
+    source: "كيميائي",
+    category: "ملونات",
+    description: "ملون أحمر اصطناعي، حلال",
+    usageExamples: ["المشروبات الحمراء", "الحلويات", "الأطعمة المصنعة"],
+  },
+  {
+    id: 45,
+    name: "أزرق براق",
+    nameEn: "Brilliant Blue FCF",
+    eNumber: "E133",
+    status: "halal",
+    source: "كيميائي",
+    category: "ملونات",
+    description: "ملون أزرق اصطناعي، حلال",
+    usageExamples: ["الحلويات الزرقاء", "المشروبات", "المثلجات"],
+  },
+  {
+    id: 46,
+    name: "أسيسولفام البوتاسيوم",
+    nameEn: "Acesulfame K",
+    eNumber: "E950",
+    status: "halal",
+    source: "كيميائي",
+    category: "محليات",
+    description: "محلي اصطناعي، حلال",
+    usageExamples: [
+      "المشروبات الدايت",
+      "الحلويات الخالية من السكر",
+      "مواد التحلية",
+    ],
+  },
+  {
+    id: 47,
+    name: "أسبارتام",
+    nameEn: "Aspartame",
+    eNumber: "E951",
+    status: "halal",
+    source: "كيميائي",
+    category: "محليات",
+    description: "محلي اصطناعي، حلال",
+    usageExamples: [
+      "المشروبات الدايت",
+      "اللبان الخالي من السكر",
+      "الحلويات الدايت",
+    ],
+  },
+  {
+    id: 48,
+    name: "ستيفيا",
+    nameEn: "Stevia",
+    eNumber: "E960",
+    status: "halal",
+    source: "نباتي",
+    category: "محليات",
+    description: "مستخلص من نبات الستيفيا، حلال",
+    usageExamples: ["مواد التحلية الطبيعية", "المشروبات الصحية"],
+  },
+  {
+    id: 49,
+    name: "مالتوديكسترين",
+    nameEn: "Maltodextrin",
+    status: "halal",
+    source: "نباتي",
+    category: "مكثفات",
+    description: "مستخلص من النشا النباتي، حلال",
+    usageExamples: ["الأطعمة المصنعة", "المكملات الغذائية", "مسحوق الحليب"],
+  },
+  {
+    id: 50,
+    name: "ثاني أكسيد التيتانيوم",
+    nameEn: "Titanium Dioxide",
+    eNumber: "E171",
+    status: "halal",
+    source: "معدني",
+    category: "ملونات",
+    description: "مادة معدنية بيضاء، حلال",
+    usageExamples: ["الحلويات البيضاء", "الجبن المصنع", "اللبان"],
+  },
+];
+
+export const STATUS_LABELS: Record<IngredientStatus, string> = {
+  halal: "حلال",
+  haram: "حرام",
+  mashbouh: "مشبوه",
+};
+
+export const CATEGORIES = Array.from(
+  new Set(INGREDIENTS_DB.map((i) => i.category)),
+).sort();
+
+export function searchIngredients(
+  query: string,
+  statusFilter?: IngredientStatus | "all",
+): Ingredient[] {
+  const q = query.trim().toLowerCase();
+  return INGREDIENTS_DB.filter((ingredient) => {
+    const matchesQuery =
+      !q ||
+      ingredient.name.toLowerCase().includes(q) ||
+      ingredient.nameEn.toLowerCase().includes(q) ||
+      (ingredient.eNumber?.toLowerCase().includes(q) ?? false) ||
+      ingredient.category.toLowerCase().includes(q);
+    const matchesStatus =
+      !statusFilter ||
+      statusFilter === "all" ||
+      ingredient.status === statusFilter;
+    return matchesQuery && matchesStatus;
+  });
+}
+
+export function getIngredientById(id: number): Ingredient | undefined {
+  return INGREDIENTS_DB.find((i) => i.id === id);
+}
+
+export function parseIngredientList(text: string): string[] {
+  return text
+    .split(/[,،\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export function matchIngredient(term: string): Ingredient | undefined {
+  const q = term.trim().toLowerCase();
+  if (!q) return undefined;
+  return INGREDIENTS_DB.find(
+    (i) =>
+      i.name.toLowerCase().includes(q) ||
+      i.nameEn.toLowerCase().includes(q) ||
+      i.eNumber?.toLowerCase() === q,
+  );
+}
